@@ -13,7 +13,7 @@ OUTPUT_DIR = BASE_DIR / "AI_Features" / "outputs"
 
 FORECAST_FILE = OUTPUT_DIR / "demand_forecast_next_7_days.csv"
 EVALUATION_FILE = OUTPUT_DIR / "model_evaluation.csv"
-BUSINESS_FILE = OUTPUT_DIR / "business_insights.txt"
+BUSINESS_FILE = OUTPUT_DIR / "demand_business_insights.txt"
 GEMINI_FILE = OUTPUT_DIR / "gemini_ai_insights.txt"
 
 
@@ -720,11 +720,20 @@ def main():
         try:
 
             from google import genai
-            from gemini_config import GEMINI_API_KEY
 
-            if not GEMINI_API_KEY or "PASTE_YOUR" in GEMINI_API_KEY:
+            try:
+                GEMINI_API_KEY = st.secrets.get("GEMINI_API_KEY", "")
+                GEMINI_MODEL = st.secrets.get("GEMINI_MODEL", "gemini-2.5-flash")
+            except Exception:
+                GEMINI_API_KEY = ""
+                GEMINI_MODEL = "gemini-2.5-flash"
 
-                st.error("Set your Gemini API key in gemini_config.py.")
+            GEMINI_API_KEY = GEMINI_API_KEY or os.getenv("GEMINI_API_KEY", "")
+            GEMINI_MODEL = os.getenv("GEMINI_MODEL", GEMINI_MODEL)
+
+            if not GEMINI_API_KEY:
+
+                st.error("Add GEMINI_API_KEY in Streamlit Cloud Settings → Secrets, or set it as an environment variable.")
 
             else:
 
@@ -815,7 +824,7 @@ Analyze the following dashboard data:
                 ):
 
                     response = client.models.generate_content(
-                        model="gemini-3.5-flash-lite",
+                        model=GEMINI_MODEL,
                         contents=prompt
                     )
 
