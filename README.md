@@ -73,3 +73,11 @@ Gemini is optional; no live API call is made every time the dashboard opens. A v
 ## Forecast methodology
 
 Completed rides are grouped by city and day. A Random Forest Regressor uses calendar features, lagged ride counts (1, 7, 14 and 28 days), and a prior seven-day rolling average. The final 30 feature-ready historical days are held out for evaluation using MAE and RMSE. The model is then trained on all available 2024 daily history and predicts the seven dates immediately following the historical period. These are historical-data-based forecast dates, not a live forecast from today's date.
+
+## Live dashboard
+
+Open the deployed Streamlit application:
+
+**[Uber Rides India Analytics – Live Dashboard](https://uber-rides-india-analytics-ai-hinwv8eqqiax4vqqvczbvx.streamlit.app/)**
+
+GitHub repository: https://github.com/manasa1134/Uber-Rides-India-Analytics-AI
