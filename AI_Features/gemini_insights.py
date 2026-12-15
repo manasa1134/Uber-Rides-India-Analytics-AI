@@ -17,7 +17,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 def generate_gemini_insights():
 
     if not GEMINI_API_KEY or GEMINI_API_KEY == "PASTE_YOUR_NEW_API_KEY_HERE":
-        print("Error: Please add your Gemini API key in gemini_config.py")
+        print("Error: Please set GEMINI_API_KEY in your .env file or environment variables")
         return
 
     insights_file = OUT_DIR / "demand_business_insights.txt"
