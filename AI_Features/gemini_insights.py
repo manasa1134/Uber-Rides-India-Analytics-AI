@@ -1,6 +1,8 @@
 
 from pathlib import Path
 import sys
+import os
+from dotenv import load_dotenv
 from google import genai
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -8,8 +10,8 @@ AI_DIR = Path(__file__).resolve().parent
 OUT_DIR = AI_DIR / "outputs"
 
 sys.path.insert(0, str(BASE_DIR))
-
-from gemini_config import GEMINI_API_KEY
+load_dotenv(BASE_DIR / ".env")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
 
 def generate_gemini_insights():
@@ -80,7 +82,7 @@ BUSINESS DATA:
         client = genai.Client(api_key=GEMINI_API_KEY)
 
         response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
+            model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
             contents=prompt
         )
 
